@@ -1,0 +1,259 @@
+/* Carrito desplegable/fijo y botones de compra (V9) */
+/* =========================================================
+   CARRITO DESPLEGABLE DEL ENCABEZADO
+   Muestra un resumen rápido sin abandonar la página actual.
+   ========================================================= */
+.acciones-carrito-contenedor{position:relative}
+.panel-carrito-header{position:absolute;top:calc(100% + 12px);right:0;width:390px;max-width:calc(100vw - 28px);background:#fff;color:#111827;border:1px solid #e3e6ea;border-radius:14px;box-shadow:0 18px 45px rgba(0,0,0,.18);z-index:3000;overflow:hidden}
+.panel-carrito-header[hidden]{display:none}
+.panel-carrito-cabecera{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;border-bottom:1px solid #eceff2}
+.panel-carrito-cabecera>div{display:flex;align-items:baseline;gap:8px}
+.panel-carrito-cabecera strong{font-size:16px}
+.panel-carrito-cabecera span{font-size:12px;color:#6b7280}
+.panel-carrito-cerrar{width:28px;height:28px;border:0;background:transparent;color:#6b7280;font-size:24px;line-height:1;cursor:pointer;border-radius:7px}
+.panel-carrito-cerrar:hover{background:#f3f4f6;color:#111827}
+.panel-carrito-lista{max-height:280px;overflow-y:auto;padding:5px 0}
+.panel-carrito-item{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:11px;padding:10px 16px;border-bottom:1px solid #f0f1f3}
+.panel-carrito-item:last-child{border-bottom:0}
+.panel-carrito-item img{width:54px;height:54px;object-fit:cover;border-radius:9px;background:#f3f4f6}
+.panel-carrito-item-info{min-width:0;display:flex;flex-direction:column;gap:3px}
+.panel-carrito-item-info strong{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel-carrito-item-info span{font-size:12px;color:#6b7280}
+.panel-carrito-subtotal{font-size:13px;white-space:nowrap}
+.panel-carrito-total{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-top:1px solid #eceff2;font-size:14px}
+.panel-carrito-total strong{font-size:17px}
+.panel-carrito-acciones{display:flex;align-items:center;gap:10px;padding:0 16px 16px}
+.panel-carrito-ver{flex:1;text-align:center;text-decoration:none;color:#374151;font-size:12px;font-weight:700;border:1px solid #d8dde3;border-radius:8px;padding:10px 8px}
+.panel-carrito-ver:hover{background:#f7f8fa}
+.panel-carrito-continuar{flex:1;text-align:center;text-decoration:none;color:#fff;background:#ff4b1f;border-radius:8px;padding:10px 8px;font-size:12px;font-weight:700}
+.panel-carrito-continuar:hover{filter:brightness(.96)}
+.panel-carrito-vacio{text-align:center;padding:24px 18px 20px}
+.panel-carrito-icono{display:block;font-size:24px;margin-bottom:7px}
+.panel-carrito-vacio strong{display:block;font-size:14px}
+.panel-carrito-vacio p{margin:6px auto 14px;max-width:270px;color:#6b7280;font-size:12px;line-height:1.45}
+.panel-carrito-accion-secundaria{display:inline-block;text-decoration:none;color:#ff4b1f;font-size:13px;font-weight:700}
+
+@media (max-width:600px){
+    .panel-carrito-header{right:-6px;width:360px;max-width:calc(100vw - 20px)}
+    .panel-carrito-lista{max-height:250px}
+}
+
+
+/* =========================================================
+   CARRITO FIJO AL DESPLAZARSE
+   El botón conserva su lugar normal arriba y pasa a quedar
+   visible en la ventana cuando el usuario hace scroll.
+   ========================================================= */
+.boton-carrito.carrito-fijo-scroll{
+    position:fixed !important;
+    top:12px !important;
+    right:24px !important;
+    z-index:4000 !important;
+    box-shadow:0 8px 22px rgba(0,0,0,.18);
+}
+
+.panel-carrito-header.panel-carrito-fijo-scroll{
+    position:fixed !important;
+    top:72px !important;
+    right:24px !important;
+    z-index:3999 !important;
+}
+
+@media (max-width:900px){
+    .boton-carrito.carrito-fijo-scroll{
+        top:10px !important;
+        right:16px !important;
+    }
+    .panel-carrito-header.panel-carrito-fijo-scroll{
+        top:66px !important;
+        right:16px !important;
+    }
+}
+
+@media (max-width:600px){
+    .boton-carrito.carrito-fijo-scroll{
+        top:8px !important;
+        right:12px !important;
+    }
+    .panel-carrito-header.panel-carrito-fijo-scroll{
+        top:62px !important;
+        right:10px !important;
+    }
+}
+
+
+/* =========================================================
+   CORRECCIÓN INTEGRAL DEL CARRITO — V8.1
+   El encabezado usa un botón real; el resumen se posiciona
+   respecto a la ventana y no navega a carrito.html.
+   ========================================================= */
+.boton-carrito{
+    appearance:none;
+    -webkit-appearance:none;
+    border:0;
+    font:inherit;
+    cursor:pointer;
+}
+.panel-carrito-header{
+    position:fixed !important;
+    top:auto;
+    right:auto;
+    z-index:10000 !important;
+    max-height:calc(100vh - 90px);
+}
+.boton-carrito.carrito-fijo-scroll{
+    position:fixed !important;
+    top:12px !important;
+    right:24px !important;
+    z-index:10001 !important;
+    box-shadow:0 8px 22px rgba(0,0,0,.18);
+}
+.panel-carrito-header.panel-carrito-fijo-scroll{
+    position:fixed !important;
+    top:auto !important;
+    right:auto !important;
+}
+.aviso-carrito{
+    position:fixed;
+    left:50%;
+    bottom:24px;
+    transform:translate(-50%,20px);
+    background:#111827;
+    color:#fff;
+    padding:11px 16px;
+    border-radius:9px;
+    font-size:13px;
+    font-weight:700;
+    box-shadow:0 10px 28px rgba(0,0,0,.2);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease,transform .2s ease;
+    z-index:11000;
+}
+.aviso-carrito.visible{
+    opacity:1;
+    transform:translate(-50%,0);
+}
+@media(max-width:900px){
+    .boton-carrito.carrito-fijo-scroll{
+        top:10px !important;
+        right:16px !important;
+    }
+}
+@media(max-width:600px){
+    .boton-carrito.carrito-fijo-scroll{
+        top:8px !important;
+        right:12px !important;
+    }
+    .panel-carrito-header{
+        max-width:calc(100vw - 20px) !important;
+    }
+    .aviso-carrito{
+        width:max-content;
+        max-width:calc(100vw - 28px);
+        text-align:center;
+        bottom:16px;
+    }
+}
+
+
+/* ============================== V9 - EXPERIENCIA ECOMMERCE ============================== */
+.orden-catalogo{display:flex;align-items:center;gap:8px}.orden-catalogo label{font-size:.85rem;font-weight:700}.orden-catalogo select{padding:10px 12px;border:1px solid var(--borde);border-radius:5px;background:#fff}
+.boton-favorito{width:42px;min-width:42px;height:42px;border:1px solid var(--borde);background:#fff;border-radius:6px;cursor:pointer;font-size:22px;line-height:1}.boton-favorito:hover,.boton-favorito.favorito-activo{background:#fff4f1;color:#ff4b1f;border-color:#ffb9a8}.boton-favorito-grande{margin-left:auto}.detalle-encabezado{display:flex;align-items:center;justify-content:space-between}.detalle-cantidad{margin:8px 0 18px}.control-cantidad{display:flex;align-items:center;gap:0}.control-cantidad button{width:38px;height:38px;border:1px solid var(--borde);background:#fff;cursor:pointer;font-size:20px}.control-cantidad button:disabled{opacity:.4;cursor:not-allowed}.control-cantidad output{width:46px;height:38px;display:grid;place-items:center;border-top:1px solid var(--borde);border-bottom:1px solid var(--borde);font-weight:700}.detalle-acciones-secundarias{display:flex;gap:20px;flex-wrap:wrap}.home-ref-acciones{display:flex;gap:8px}.home-ref-acciones .home-ref-add{flex:1}.lista-favoritos{display:grid;gap:18px}.tarjeta-favorito{display:grid;grid-template-columns:220px 1fr;gap:24px;background:#fff;border:1px solid var(--borde);padding:18px}.favorito-imagen img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--gris-claro)}.favorito-info h2{margin:6px 0 10px}.favorito-info>strong{font-size:1.25rem}.favorito-info>p{color:var(--texto-suave)}.favorito-acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.checkout-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.8fr);gap:25px;align-items:start}.checkout-form,.checkout-resumen,.checkout-seccion,.confirmacion-checkout{background:#fff;border:1px solid var(--borde)}.checkout-seccion{padding:24px;margin-bottom:15px}.checkout-seccion h2{font-size:1.15rem;margin-bottom:18px}.checkout-resumen{padding:24px;position:sticky;top:100px}.checkout-resumen h2{margin-bottom:18px}.checkout-item{display:grid;grid-template-columns:55px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}.checkout-item img{width:55px;height:55px;object-fit:cover;background:var(--gris-claro)}.checkout-item div{display:flex;flex-direction:column;gap:4px}.checkout-item span{font-size:.85rem;color:var(--texto-suave)}.checkout-total{display:flex;justify-content:space-between;margin-top:18px;padding-top:18px;border-top:2px solid var(--borde);font-size:1.1rem}.checkout-form{border:0;background:transparent}.acciones-checkout{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}.check-line{display:flex;align-items:flex-start;gap:8px;margin-top:18px}.campo-invalido{border-color:#c62828!important}.confirmacion-checkout{padding:45px;text-align:center;grid-column:1/-1}.confirmacion-icono{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;background:#e8f7ee;color:#1b7f43;font-size:2rem;font-weight:800}.confirmacion-datos{max-width:320px;margin:25px auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px;background:#f7f8f9;text-align:left}.cuenta-grid{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}.cuenta-card{background:#fff;border:1px solid var(--borde);padding:24px}.cuenta-card>p{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-bottom:1px solid #eee}.cuenta-card>p span{color:var(--texto-suave)}.cuenta-acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.cuenta-pedidos .encabezado-seccion{display:flex;justify-content:space-between;gap:15px;align-items:center}.fila-cuenta{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:15px;padding:16px 0;border-top:1px solid #eee}.fila-cuenta div{display:flex;flex-direction:column;gap:4px}.fila-cuenta span{color:var(--texto-suave);font-size:.85rem}.resumen-admin{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:25px}.resumen-admin>div{background:#fff;border:1px solid var(--borde);padding:18px}.resumen-admin strong{display:block;font-size:1.5rem}.resumen-admin span{color:var(--texto-suave);font-size:.85rem}.control-estado-pedido{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:20px 0 28px;padding:18px;background:#f7f8f9;border:1px solid var(--borde)}.control-estado-pedido label{display:block;font-weight:700;font-size:.85rem}.control-estado-pedido select{padding:10px;border:1px solid var(--borde);border-radius:5px;background:#fff}
+@media(max-width:850px){.checkout-grid,.cuenta-grid{grid-template-columns:1fr}.checkout-resumen{position:static}.resumen-admin{grid-template-columns:repeat(2,1fr)}.tarjeta-favorito{grid-template-columns:150px 1fr}.fila-cuenta{grid-template-columns:1fr 1fr}.orden-catalogo{width:100%}}
+@media(max-width:600px){.tarjeta-favorito{grid-template-columns:1fr}.favorito-imagen img{max-height:280px}.fila-cuenta{grid-template-columns:1fr}.checkout-seccion{padding:18px}.confirmacion-checkout{padding:30px 18px}.resumen-admin{grid-template-columns:1fr 1fr}.home-ref-acciones{flex-wrap:wrap}.home-ref-acciones .home-ref-add{min-width:0}.orden-catalogo select{width:100%}}
+
+/* =========================================================
+   CORRECCIÓN DEFINITIVA V9.1 — CARRITO Y BOTONES DE COMPRA
+   El carrito permanece visible en el encabezado y no cambia
+   a una posición flotante al hacer scroll.
+   ========================================================= */
+.encabezado .barra-navegacion,
+.acciones-navegacion {
+    position: relative;
+}
+
+.acciones-navegacion {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-shrink: 0 !important;
+    min-width: max-content;
+    z-index: 20;
+}
+
+.boton-carrito {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    z-index: 20 !important;
+    cursor: pointer !important;
+}
+
+.boton-carrito.carrito-fijo-scroll {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+}
+
+.icono-carrito {
+    display: inline-block;
+    line-height: 1;
+    font-size: 1rem;
+}
+
+/* Los botones de compra siempre quedan por encima de la tarjeta. */
+.acciones-producto,
+.home-ref-acciones,
+.favorito-acciones {
+    position: relative;
+    z-index: 5;
+}
+
+.acciones-producto .boton-principal,
+.home-ref-add,
+.favorito-acciones .boton-principal {
+    position: relative;
+    z-index: 6;
+    pointer-events: auto !important;
+    cursor: pointer;
+}
+
+.panel-carrito-header {
+    position: fixed !important;
+    z-index: 10000 !important;
+}
+
+@media (max-width: 900px) {
+    .acciones-navegacion {
+        width: auto !important;
+        min-width: 0;
+    }
+
+    .boton-carrito {
+        padding: 9px 11px !important;
+        font-size: .78rem !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .acciones-navegacion {
+        gap: 7px !important;
+    }
+
+    .enlace-login {
+        font-size: .75rem !important;
+    }
+
+    .boton-carrito {
+        padding: 8px 9px !important;
+    }
+}

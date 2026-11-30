@@ -1,0 +1,11 @@
+target/
+.git/
+.idea/
+.vscode/
+*.iml
+
+
+docker ps
+docker compose up 
+docker images
+docker compose up --build

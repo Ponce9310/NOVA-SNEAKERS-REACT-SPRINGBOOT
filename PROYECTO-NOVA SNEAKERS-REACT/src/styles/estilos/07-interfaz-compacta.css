@@ -1,0 +1,541 @@
+/* Interfaz comercial compacta (V8.1) */
+/* ==========================================================
+   NOVA SNEAKERS — V8.1 INTERFAZ COMERCIAL COMPACTA
+   Objetivo: reducir espacios vacíos y jerarquías exageradas
+   en páginas interiores sin alterar la lógica del proyecto.
+   ========================================================== */
+
+/* Cabecera global más ligera */
+body:not(.home-referencia) .encabezado,
+body:not(.home-comercial) .encabezado {
+    min-height: 58px;
+}
+
+body:not(.home-referencia) .barra-navegacion,
+body:not(.home-comercial) .barra-navegacion {
+    min-height: 58px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+body:not(.home-referencia) .logo,
+body:not(.home-comercial) .logo {
+    font-size: 1.35rem;
+}
+
+body:not(.home-referencia) .menu-principal,
+body:not(.home-comercial) .menu-principal {
+    gap: 24px;
+}
+
+body:not(.home-referencia) .menu-principal a,
+body:not(.home-comercial) .menu-principal a {
+    font-size: .88rem;
+}
+
+body:not(.home-referencia) .acciones-navegacion,
+body:not(.home-comercial) .acciones-navegacion {
+    gap: 10px;
+}
+
+body:not(.home-referencia) .enlace-login,
+body:not(.home-comercial) .enlace-login {
+    font-size: .86rem;
+}
+
+body:not(.home-referencia) .boton-carrito,
+body:not(.home-comercial) .boton-carrito {
+    font-size: .84rem;
+}
+
+/* Encabezados interiores compactos */
+body:not(.home-referencia) .encabezado-pagina,
+body:not(.home-comercial) .encabezado-pagina {
+    padding: 30px 0 24px !important;
+    min-height: 0;
+}
+
+body:not(.home-referencia) .encabezado-pagina .etiqueta,
+body:not(.home-comercial) .encabezado-pagina .etiqueta {
+    margin-bottom: 7px;
+    font-size: .68rem;
+    padding: 4px 10px;
+}
+
+body:not(.home-referencia) .encabezado-pagina h1,
+body:not(.home-comercial) .encabezado-pagina h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem) !important;
+    line-height: 1.05;
+    letter-spacing: -1.2px;
+    margin-bottom: 7px;
+}
+
+body:not(.home-referencia) .encabezado-pagina > .contenedor > p:last-child,
+body:not(.home-comercial) .encabezado-pagina > .contenedor > p:last-child {
+    font-size: .94rem;
+    line-height: 1.45;
+}
+
+/* Secciones: contenido más cerca del encabezado */
+body:not(.home-referencia) main > .seccion,
+body:not(.home-comercial) main > .seccion {
+    padding-top: 38px;
+    padding-bottom: 42px;
+}
+
+/* Catálogo: el producto debe ser protagonista */
+.catalogo {
+    padding-top: 22px;
+}
+
+.catalogo-herramientas {
+    margin-bottom: 18px;
+}
+
+.carrusel-productos {
+    gap: 11px;
+}
+
+.flecha-carrusel {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+    font-size: 1.55rem;
+}
+
+.pagina-carrusel {
+    gap: 14px;
+}
+
+.carrusel-pista .imagen-producto {
+    aspect-ratio: 1.08 / 1;
+    padding: 10px;
+}
+
+.carrusel-pista .contenido-producto {
+    padding: 14px;
+}
+
+.carrusel-pista .contenido-producto h3 {
+    font-size: .96rem;
+    margin-bottom: 6px;
+}
+
+.carrusel-pista .precio-producto {
+    font-size: 1.08rem;
+}
+
+.carrusel-pista .stock-producto {
+    font-size: .76rem;
+    margin-bottom: 11px;
+}
+
+.carrusel-pista .acciones-producto .boton {
+    min-height: 38px;
+    padding: 7px 8px;
+    font-size: .74rem;
+}
+
+/* Detalle: dos columnas limpias y sin gigantismo */
+.detalle-producto {
+    gap: 34px;
+}
+
+.detalle-imagen {
+    max-height: 560px;
+}
+
+.detalle-informacion {
+    padding: 25px;
+}
+
+.detalle-informacion h2 {
+    font-size: clamp(1.65rem, 3vw, 2.45rem);
+}
+
+.detalle-precio {
+    font-size: 1.35rem;
+    margin-bottom: 16px;
+}
+
+.detalle-descripcion,
+.datos-producto {
+    margin-bottom: 17px;
+}
+
+/* Formularios: más compactos y centrados */
+.contenedor-formulario {
+    max-width: 760px;
+}
+
+.formulario {
+    padding: 26px;
+}
+
+.grid-formulario {
+    gap: 14px 18px;
+}
+
+.campo label {
+    font-size: .82rem;
+    margin-bottom: 5px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    min-height: 42px;
+    padding: 9px 11px;
+    font-size: .9rem;
+}
+
+.campo textarea {
+    min-height: 100px;
+}
+
+.error {
+    min-height: 15px;
+    font-size: .72rem;
+}
+
+.texto-ayuda {
+    font-size: .75rem;
+    margin: 10px 0;
+}
+
+.marca-login {
+    padding-bottom: 17px;
+    margin-bottom: 17px;
+}
+
+.logo-grande {
+    font-size: 1.45rem;
+}
+
+.marca-login p {
+    font-size: .82rem;
+}
+
+.formulario > .boton {
+    min-height: 42px;
+    margin-top: 3px;
+    font-size: .9rem;
+}
+
+.registro-invitacion {
+    margin-top: 15px;
+    font-size: .82rem;
+}
+
+/* Login / registro: evita bloques verticales innecesarios */
+main > .seccion:has(.contenedor-formulario) {
+    padding-top: 30px;
+    padding-bottom: 34px;
+}
+
+/* Contacto */
+.contacto-layout {
+    gap: 34px;
+}
+
+.contacto-info h2 {
+    font-size: clamp(1.65rem, 3vw, 2.35rem);
+    margin-bottom: 12px;
+}
+
+.contacto-info > p:not(.etiqueta) {
+    font-size: .9rem;
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+
+.contacto-regla {
+    padding: 16px;
+}
+
+.contacto-regla strong {
+    font-size: .9rem;
+    margin-bottom: 5px;
+}
+
+.contacto-regla p {
+    font-size: .78rem;
+}
+
+/* Blog */
+body.pagina-blog .encabezado-pagina {
+    padding: 28px 0 22px !important;
+}
+
+body.pagina-blog .grid-blog {
+    gap: 16px;
+}
+
+body.pagina-blog .grid-blog .blog-imagen {
+    height: 190px;
+}
+
+body.pagina-blog .grid-blog .blog-contenido {
+    padding: 17px 18px 18px;
+}
+
+body.pagina-blog .grid-blog .blog-contenido h2 {
+    font-size: 1.08rem;
+}
+
+body.pagina-blog .grid-blog .blog-contenido > p:not(.etiqueta) {
+    font-size: .86rem;
+}
+
+body.pagina-blog .bloque-video {
+    margin-top: 28px;
+    padding-top: 28px;
+    gap: 24px;
+}
+
+/* Nosotros compacto */
+.nosotros-v8 {
+    background: #f5f7fa;
+    padding: 26px 0 36px;
+}
+
+.nosotros-v8-principal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    max-width: 1180px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(15,23,42,.06);
+}
+
+.nosotros-v8-imagen {
+    min-height: 410px;
+    background: #0b1522;
+}
+
+.nosotros-v8-imagen img {
+    width: 100%;
+    height: 100%;
+    min-height: 410px;
+    object-fit: cover;
+}
+
+.nosotros-v8-info {
+    padding: 34px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.nosotros-v8-info h1 {
+    font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+    line-height: 1.02;
+    margin: 5px 0 14px;
+}
+
+.nosotros-v8-info h1 span {
+    color: var(--acento);
+}
+
+.nosotros-v8-info > p:not(.etiqueta) {
+    color: var(--texto-suave);
+    font-size: .88rem;
+    line-height: 1.5;
+    margin-bottom: 11px;
+}
+
+.nosotros-v8-beneficios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin-top: 10px;
+}
+
+.nosotros-v8-beneficios article {
+    border: 1px solid #e2e7ed;
+    border-radius: 10px;
+    padding: 12px;
+    background: #f8fafc;
+}
+
+.nosotros-v8-beneficios strong,
+.nosotros-v8-beneficios span {
+    display: block;
+}
+
+.nosotros-v8-beneficios strong {
+    font-size: .82rem;
+    margin-bottom: 3px;
+}
+
+.nosotros-v8-beneficios span {
+    color: var(--texto-suave);
+    font-size: .72rem;
+    line-height: 1.35;
+}
+
+.nosotros-v8-equipo {
+    max-width: 1180px;
+    margin: 22px auto 0;
+}
+
+.nosotros-v8-equipo-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 12px;
+}
+
+.nosotros-v8-equipo-titulo h2 {
+    font-size: 1.45rem;
+    margin-top: 3px;
+}
+
+.nosotros-v8-equipo-titulo > p:last-child {
+    color: var(--texto-suave);
+    font-size: .8rem;
+}
+
+.nosotros-v8-equipo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.nosotros-v8-equipo-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+}
+
+.nosotros-v8-avatar {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff0ea;
+    color: var(--acento);
+    font-weight: 800;
+    font-size: .78rem;
+}
+
+.nosotros-v8-equipo-card h3 {
+    font-size: .86rem;
+    margin-bottom: 2px;
+}
+
+.nosotros-v8-equipo-card p {
+    color: var(--texto-suave);
+    font-size: .72rem;
+    line-height: 1.35;
+}
+
+/* Footer más corto en páginas interiores */
+body:not(.home-referencia) .pie-pagina,
+body:not(.home-comercial) .pie-pagina {
+    padding-top: 34px !important;
+}
+
+body:not(.home-referencia) .pie-contenido,
+body:not(.home-comercial) .pie-contenido {
+    row-gap: 14px;
+}
+
+body:not(.home-referencia) .pie-contenido p,
+body:not(.home-comercial) .pie-contenido p {
+    font-size: .82rem;
+}
+
+body:not(.home-referencia) .copyright,
+body:not(.home-comercial) .copyright {
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+body:not(.home-referencia) .copyright p,
+body:not(.home-comercial) .copyright p {
+    font-size: .75rem;
+}
+
+/* Responsive compacto */
+@media (max-width: 900px) {
+    .nosotros-v8-principal {
+        grid-template-columns: 1fr;
+        margin: 0 18px;
+    }
+
+    .nosotros-v8-imagen,
+    .nosotros-v8-imagen img {
+        min-height: 300px;
+        height: 300px;
+    }
+
+    .nosotros-v8-info {
+        padding: 26px;
+    }
+
+    .nosotros-v8-equipo {
+        margin-left: 18px;
+        margin-right: 18px;
+    }
+
+    .nosotros-v8-equipo-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    body:not(.home-referencia) .encabezado-pagina,
+    body:not(.home-comercial) .encabezado-pagina {
+        padding: 22px 0 18px !important;
+    }
+
+    body:not(.home-referencia) main > .seccion,
+    body:not(.home-comercial) main > .seccion {
+        padding-top: 26px;
+        padding-bottom: 32px;
+    }
+
+    .formulario {
+        padding: 20px;
+    }
+
+    .nosotros-v8 {
+        padding: 18px 0 28px;
+    }
+
+    .nosotros-v8-principal {
+        margin: 0 12px;
+        border-radius: 12px;
+    }
+
+    .nosotros-v8-imagen,
+    .nosotros-v8-imagen img {
+        min-height: 220px;
+        height: 220px;
+    }
+
+    .nosotros-v8-info {
+        padding: 22px 20px;
+    }
+
+    .nosotros-v8-beneficios {
+        grid-template-columns: 1fr;
+    }
+
+    .nosotros-v8-equipo {
+        margin-left: 12px;
+        margin-right: 12px;
+    }
+}
+

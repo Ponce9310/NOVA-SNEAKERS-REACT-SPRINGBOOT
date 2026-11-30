@@ -1,0 +1,315 @@
+/* Blog comercial, carrusel del catálogo y ajustes de productos visibles */
+/* ==============================
+   BLOG - PRESENTACION COMERCIAL V2
+   ============================== */
+.pagina-blog .encabezado-pagina {
+    padding: 34px 0 28px;
+}
+.pagina-blog .encabezado-pagina .etiqueta { margin-bottom: 8px; }
+.pagina-blog .encabezado-pagina h1 { margin-bottom: 6px; }
+.pagina-blog .grid-blog { gap: 22px; }
+.grid-blog .tarjeta-blog { display:flex; flex-direction:column; }
+.grid-blog .blog-imagen { height:235px; flex-shrink:0; }
+.grid-blog .blog-contenido { padding:22px 24px 24px; }
+.grid-blog .blog-contenido h2 { font-size:1.35rem; }
+.bloque-video { margin-top:42px; padding-top:42px; grid-template-columns:.78fr 1.22fr; gap:34px; align-items:center; }
+.video-presentacion-texto { display:flex; flex-direction:column; align-items:flex-start; }
+.video-presentacion-texto > p:not(.etiqueta) { margin-bottom:18px; line-height:1.55; }
+.video-datos { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; }
+.video-datos span { background:#fff; border:1px solid var(--borde); border-radius:999px; padding:7px 11px; font-size:.78rem; color:var(--texto-suave); }
+.video-contenedor { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:14px; background:#07101c; box-shadow:0 18px 45px rgba(15,23,42,.14); }
+.video-contenedor video { display:block; width:100%; height:100%; object-fit:cover; }
+.video-etiqueta { position:absolute; top:16px; left:16px; z-index:2; background:rgba(7,16,28,.82); color:#fff; border:1px solid rgba(255,255,255,.18); border-radius:999px; padding:7px 12px; font-size:.72rem; font-weight:700; letter-spacing:.08em; }
+@media (max-width:800px) {
+ .pagina-blog .encabezado-pagina { padding:28px 0 24px; }
+ .pagina-blog .grid-blog .blog-imagen { height:210px; }
+ .bloque-video { grid-template-columns:1fr; gap:24px; }
+}
+
+/* ==============================
+   CARRUSEL PROFESIONAL DEL CATÁLOGO
+   ============================== */
+.carrusel-productos {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.ventana-carrusel {
+    width: 100%;
+    overflow: hidden;
+    padding: 4px 2px 12px;
+}
+
+.carrusel-pista {
+    display: flex;
+    width: 100%;
+    gap: 0;
+    transition: transform .45s cubic-bezier(.22,.61,.36,1);
+    will-change: transform;
+}
+
+.pagina-carrusel {
+    flex: 0 0 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    padding: 0 2px 4px;
+}
+
+.carrusel-pista .tarjeta-producto {
+    min-width: 0;
+    border: 1px solid #e1e5ea;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .055);
+    overflow: hidden;
+}
+
+.carrusel-pista .imagen-producto {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    padding: 14px;
+    background: linear-gradient(145deg, #f8f9fb, #eceff3);
+    overflow: hidden;
+}
+
+.carrusel-pista .imagen-producto img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transform: none;
+    transition: transform .3s ease;
+}
+
+.carrusel-pista .imagen-producto:hover img {
+    transform: scale(1.035);
+}
+
+.etiqueta-imagen {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(11, 16, 22, .94);
+    color: #fff;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .4px;
+}
+
+.carrusel-pista .contenido-producto {
+    padding: 18px;
+}
+
+.carrusel-pista .contenido-producto h3 {
+    min-height: 26px;
+    margin-bottom: 8px;
+}
+
+.carrusel-pista .precio-producto {
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+}
+
+.carrusel-pista .stock-producto {
+    margin-bottom: 16px;
+}
+
+.carrusel-pista .acciones-producto {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 8px;
+}
+
+.carrusel-pista .acciones-producto .boton {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 10px;
+    font-size: .82rem;
+}
+
+.flecha-carrusel {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    border: 1px solid #dce1e7;
+    border-radius: 50%;
+    background: #fff;
+    color: #111820;
+    font-size: 2rem;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, .08);
+    transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+    z-index: 2;
+}
+
+.flecha-carrusel:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(15, 23, 42, .12);
+}
+
+.flecha-carrusel:disabled {
+    opacity: .3;
+    cursor: default;
+    box-shadow: none;
+}
+
+.indicadores-carrusel {
+    min-height: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.indicador-carrusel {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #cbd3dc;
+    cursor: pointer;
+    transition: width .2s ease, background .2s ease;
+}
+
+.indicador-carrusel.activo {
+    width: 24px;
+    border-radius: 999px;
+    background: var(--acento);
+}
+
+@media (max-width: 1000px) {
+    .pagina-carrusel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .carrusel-productos {
+        gap: 8px;
+    }
+
+    .flecha-carrusel {
+        flex-basis: 40px;
+        width: 40px;
+        height: 40px;
+        font-size: 1.7rem;
+    }
+
+    .pagina-carrusel {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================
+   CARRUSEL AUTOMÁTICO - CATÁLOGO DE PRODUCTOS
+   Movimiento suave y retorno automático al inicio.
+   ========================================================== */
+.carrusel-pista {
+    transform: translate3d(0, 0, 0);
+    transition: transform .65s cubic-bezier(.22, .61, .36, 1);
+}
+
+.carrusel-productos {
+    user-select: none;
+}
+
+.carrusel-pista .imagen-producto img {
+    backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carrusel-pista {
+        transition: none;
+    }
+}
+
+/* ==========================================================
+   AJUSTE FINAL - PRODUCTOS VISIBLES AL ENTRAR
+   La cabecera del catálogo es compacta para que el carrusel
+   aparezca dentro de la primera pantalla, sin obligar a bajar.
+   ========================================================== */
+.catalogo-encabezado {
+    padding: 28px 0 20px;
+}
+
+.catalogo-encabezado .etiqueta {
+    margin-bottom: 8px;
+    font-size: .78rem;
+}
+
+.catalogo-encabezado h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.05;
+    margin-bottom: 8px;
+}
+
+.catalogo-encabezado > .contenedor > p:last-child {
+    margin-bottom: 0;
+    font-size: .98rem;
+}
+
+.catalogo {
+    padding-top: 22px;
+    padding-bottom: 42px;
+}
+
+.catalogo-herramientas {
+    margin-bottom: 14px;
+}
+
+.carrusel-productos {
+    margin-top: 0;
+}
+
+/* En escritorio priorizamos los productos: la primera fila del carrusel
+   debe quedar visible al entrar a la sección, sin hacer scroll. */
+@media (min-width: 1001px) {
+    .catalogo-encabezado {
+        padding-top: 24px;
+        padding-bottom: 16px;
+    }
+
+    .catalogo-encabezado h1 {
+        font-size: clamp(2rem, 3.4vw, 2.8rem);
+    }
+
+    .catalogo {
+        padding-top: 18px;
+    }
+
+    .carrusel-pista .imagen-producto {
+        aspect-ratio: 1.32 / 1;
+    }
+}
+
+@media (max-width: 800px) {
+    .catalogo-encabezado {
+        padding: 24px 0 18px;
+    }
+
+    .catalogo-encabezado h1 {
+        font-size: clamp(1.8rem, 7vw, 2.6rem);
+    }
+}
+
+@media (max-width: 600px) {
+    .catalogo-encabezado {
+        padding: 22px 0 16px;
+    }
+
+    .catalogo {
+        padding-top: 18px;
+    }
+}

@@ -1,0 +1,406 @@
+/* Menú móvil, accesibilidad e identidad de marca (V7 y V8) */
+/* ==========================================================
+   V7 - MEJORA FINAL: MENÚ MÓVIL, ACCESIBILIDAD Y PULIDO GENERAL
+   Se agrega al final para asegurar prioridad en cascada sin
+   romper ninguna regla existente ni la lógica JavaScript.
+   ========================================================== */
+
+/* --- Enlace "Saltar al contenido" (accesibilidad de teclado) --- */
+.skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    z-index: 999;
+    background: var(--acento, #1769e8);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 0 0 var(--radio-s) 0;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.skip-link:focus {
+    left: 0;
+}
+
+/* --- Botón hamburguesa (oculto en escritorio) --- */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    border: none;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    cursor: pointer;
+    flex: 0 0 42px;
+}
+
+body:not(.home-referencia) .menu-toggle {
+    background: rgba(17, 24, 39, 0.06);
+}
+
+.menu-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: currentColor;
+    color: #fff;
+    border-radius: 2px;
+    transition: transform .25s ease, opacity .25s ease;
+}
+
+body:not(.home-referencia) .menu-toggle span {
+    background: #fff;
+}
+
+.menu-toggle.activo span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.activo span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.activo span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* --- Menú desplegable en móvil --- */
+@media (max-width: 900px) {
+    .barra-navegacion {
+        flex-wrap: nowrap;
+        position: relative;
+    }
+
+    .logo {
+        order: 1;
+    }
+
+    .acciones-navegacion {
+        order: 2;
+        width: auto;
+    }
+
+    .menu-toggle {
+        display: flex;
+        order: 3;
+    }
+
+    .menu-principal {
+        order: 0;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 0;
+        margin: 0;
+        max-height: 0;
+        opacity: 0;
+        visibility: hidden;
+        overflow: hidden;
+        background: #0b1016;
+        box-shadow: 0 22px 45px rgba(0, 0, 0, .28);
+        transition: max-height .32s ease, opacity .25s ease;
+    }
+
+    body.home-referencia .menu-principal {
+        background: #07111f;
+    }
+
+    .menu-principal.menu-abierto {
+        max-height: 75vh;
+        opacity: 1;
+        visibility: visible;
+        overflow-y: auto;
+    }
+
+    .menu-principal a,
+    body.home-referencia .menu-principal a {
+        width: 100%;
+        padding: 16px 24px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, .08);
+        font-size: 1rem;
+    }
+
+    body.home-referencia .menu-principal a:nth-child(3),
+    body.home-referencia .menu-principal a:nth-child(4),
+    body.home-referencia .menu-principal a:nth-child(5) {
+        display: block;
+    }
+
+    .menu-principal a.activo::after {
+        display: none;
+    }
+
+    .menu-principal a.activo {
+        background: rgba(255, 255, 255, .06);
+    }
+}
+
+/* Bloquea el scroll del fondo mientras el menú móvil está abierto */
+body.menu-bloqueo {
+    overflow: hidden;
+}
+
+/* --- Pulido general de interacción --- */
+a, button {
+    transition: color var(--transicion), background-color var(--transicion),
+                border-color var(--transicion), box-shadow var(--transicion),
+                transform var(--transicion);
+}
+
+.boton-carrito, .enlace-login, .boton {
+    transition: transform var(--transicion), background-color var(--transicion),
+                box-shadow var(--transicion), opacity var(--transicion);
+}
+
+/* Pequeño respiro visual entre secciones muy pegadas en pantallas chicas */
+@media (max-width: 600px) {
+    .seccion {
+        padding: 55px 0;
+    }
+}
+
+/* Asegura que las imágenes de producto nunca se vean rotas sin recorte */
+.imagen-producto img,
+.detalle-imagen img {
+    -webkit-user-drag: none;
+}
+
+/* Mejora de contraste en enlaces del pie de página al pasar el mouse */
+.pie-enlaces a:hover {
+    color: #fff;
+}
+
+/* ==========================================================
+   V8 - REDISEÑO VISUAL VISIBLE (identidad de marca)
+   Cambios que se notan a simple vista en escritorio y celular:
+   tipografía de titulares, color de marca, botones, cabeceras
+   interiores, tarjetas y pie de página.
+   ========================================================== */
+
+
+:root {
+    --acento: #ff5722;
+    --acento-hover: #e64312;
+    --acento-rojo: #ff5722;
+    --acento-suave: #fff1ec;
+    --tinta: #0b0b10;
+}
+
+/* --- Titulares con tipografía de marca (bien distinta de Arial/Jakarta) --- */
+h1, .logo, .logo-grande, .logo-footer,
+.hero h1, .hero-comercial h1, .home-hero-copy h1,
+.nosotros-texto-panel h1, .encabezado-pagina h1,
+.home-ref-heading h1, .equipo-v6-titulo h2,
+.contenido-nosotros h2, .bloque-video h2, .contacto-info h2 {
+    font-family: "Unbounded", var(--fuente);
+    letter-spacing: -0.01em;
+}
+
+.logo, .logo-grande, .logo-footer {
+    font-weight: 800 !important;
+}
+
+.logo span, .logo-grande span, .logo-footer span {
+    font-weight: 600 !important;
+    color: var(--acento) !important;
+}
+
+/* --- Botones: forma de píldora + degradado de marca --- */
+.boton-principal,
+.hero .boton-principal,
+.hero-comercial .boton-principal,
+.home-hero-copy .boton-principal,
+.home-producto-acciones .boton-principal,
+.home-ref-add {
+    background: linear-gradient(135deg, var(--acento), var(--acento-hover)) !important;
+    border-radius: 999px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 10px 24px rgba(255, 87, 34, .32);
+    border: none;
+}
+
+.boton-principal:hover,
+.hero .boton-principal:hover,
+.home-hero-copy .boton-principal:hover {
+    background: linear-gradient(135deg, var(--acento-hover), var(--acento)) !important;
+    box-shadow: 0 14px 30px rgba(255, 87, 34, .42);
+    transform: translateY(-3px);
+}
+
+.boton-secundario {
+    border-radius: 999px !important;
+    background: #f1f2f5 !important;
+    font-weight: 700 !important;
+}
+
+.filtro-categoria.activo,
+.indicador-carrusel.activo {
+    background: var(--acento) !important;
+    border-color: var(--acento) !important;
+}
+
+.precio-producto, .detalle-precio, .home-ref-producto-precio {
+    color: var(--acento) !important;
+}
+
+.menu-principal a.activo {
+    color: var(--acento) !important;
+}
+
+body.home-referencia .menu-principal a:hover,
+body.home-referencia .menu-principal a.activo {
+    color: var(--acento) !important;
+}
+
+body.home-referencia .menu-principal a.activo::after {
+    background: var(--acento) !important;
+}
+
+body.home-referencia .enlace-login,
+body.home-referencia #contador-carrito {
+    background: var(--acento) !important;
+}
+
+.registro-invitacion a,
+.blog-contenido .enlace,
+.articulo-blog .enlace,
+.home-ref-ver-todos,
+.encabezado-productos-inicio > .enlace,
+.home-productos-cabecera .enlace {
+    color: var(--acento) !important;
+}
+
+/* --- Cabeceras interiores: de banda blanca plana a banda de marca --- */
+.encabezado-pagina {
+    position: relative;
+    background: radial-gradient(circle at 15% 20%, rgba(255, 87, 34, .16), transparent 55%),
+                linear-gradient(120deg, var(--tinta) 0%, #17171f 55%, #1d1b22 100%) !important;
+    border-bottom: none !important;
+    padding: 76px 0 54px !important;
+    overflow: hidden;
+}
+
+.encabezado-pagina::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 87, 34, .35), transparent 70%);
+    pointer-events: none;
+}
+
+.encabezado-pagina .etiqueta {
+    display: inline-block;
+    color: var(--acento) !important;
+    background: rgba(255, 87, 34, .12);
+    border: 1px solid rgba(255, 87, 34, .35);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    margin-bottom: 14px;
+}
+
+.encabezado-pagina h1 {
+    color: #fff !important;
+    font-size: clamp(2.3rem, 5vw, 3.6rem) !important;
+}
+
+.encabezado-pagina > .contenedor > p:last-child,
+.encabezado-pagina p:not(.etiqueta) {
+    color: #c7c8ce !important;
+}
+
+/* --- Tarjetas: acento de marca al pasar el mouse --- */
+.tarjeta-producto,
+.carrusel-pista .tarjeta-producto,
+.home-ref-producto,
+.tarjeta-blog,
+.tarjeta-equipo-v6,
+.tarjeta-admin,
+.fila-admin {
+    border-top: 3px solid transparent;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+.tarjeta-producto:hover,
+.carrusel-pista .tarjeta-producto:hover,
+.home-ref-producto:hover,
+.tarjeta-blog:hover,
+.fila-admin:hover {
+    border-top-color: var(--acento);
+    transform: translateY(-5px);
+}
+
+/* --- Pie de página: identidad oscura de marca con columnas --- */
+.pie-pagina {
+    position: relative;
+    background: var(--tinta) !important;
+    padding-top: 60px !important;
+}
+
+.pie-pagina::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--acento), #ffb199, var(--acento));
+}
+
+.pie-contenido {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    row-gap: 24px;
+}
+
+.pie-enlaces a {
+    position: relative;
+    padding-bottom: 2px;
+}
+
+.pie-enlaces a:hover {
+    color: var(--acento) !important;
+}
+
+.copyright {
+    border-top: 1px solid rgba(255, 255, 255, .08) !important;
+}
+
+/* --- Indicadores de estado con el nuevo acento --- */
+.stock-producto,
+.home-ref-producto-stock {
+    color: #1d8a52 !important;
+}
+
+.stock-producto.sin-stock,
+.home-ref-producto-stock.sin-stock {
+    color: #e0392c !important;
+}
+
+/* --- Foco / selección con el nuevo color de marca --- */
+::selection {
+    background: var(--acento);
+}
+
+:focus-visible {
+    outline-color: var(--acento);
+}
+
+.skip-link {
+    background: var(--acento) !important;
+}

@@ -1,0 +1,527 @@
+/* Detalle de blog, contacto compacto, login y buscador del encabezado */
+/* ==========================================================
+   BLOG - DETALLE DE ARTICULO
+   Diseño editorial en dos columnas: imagen + informacion.
+   Se aplica solo a blog-detalle.html.
+   ========================================================== */
+body.pagina-blog-detalle .encabezado-pagina {
+    padding: 30px 0 26px !important;
+}
+
+body.pagina-blog-detalle .encabezado-pagina h1 {
+    font-size: clamp(1.65rem, 3vw, 2.35rem);
+    line-height: 1.12;
+    max-width: 900px;
+    margin: 6px 0 0;
+}
+
+body.pagina-blog-detalle .seccion {
+    padding-top: 38px;
+    padding-bottom: 42px;
+}
+
+body.pagina-blog-detalle .articulo-blog {
+    max-width: 1120px;
+    margin: 0 auto 22px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(15,23,42,.06);
+}
+
+body.pagina-blog-detalle .articulo-blog .etiqueta {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 34px 38px 0;
+    align-self: end;
+}
+
+body.pagina-blog-detalle .articulo-blog h2 {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: clamp(1.65rem, 2.7vw, 2.45rem);
+    line-height: 1.08;
+    margin: 8px 38px 16px;
+    letter-spacing: -.8px;
+}
+
+body.pagina-blog-detalle .articulo-blog .imagen-articulo {
+    grid-column: 1;
+    grid-row: 1 / span 5;
+    width: 100%;
+    height: 100%;
+    min-height: 430px;
+    max-height: none;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+    margin: 0;
+    display: block;
+}
+
+body.pagina-blog-detalle .articulo-blog .articulo-introduccion {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 0 38px 18px;
+    padding: 0 0 0 14px;
+    border-left: 3px solid var(--acento);
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--texto);
+}
+
+body.pagina-blog-detalle .articulo-blog p:not(.etiqueta):not(.articulo-introduccion) {
+    grid-column: 2;
+    margin: 0 38px 14px;
+    font-size: .96rem;
+    line-height: 1.65;
+    color: var(--texto-suave);
+}
+
+body.pagina-blog-detalle .volver-productos {
+    display: inline-flex;
+    margin-top: 2px;
+    font-size: .92rem;
+    font-weight: 700;
+}
+
+@media (max-width: 850px) {
+    body.pagina-blog-detalle .articulo-blog {
+        grid-template-columns: 1fr;
+    }
+
+    body.pagina-blog-detalle .articulo-blog .imagen-articulo,
+    body.pagina-blog-detalle .articulo-blog .etiqueta,
+    body.pagina-blog-detalle .articulo-blog h2,
+    body.pagina-blog-detalle .articulo-blog .articulo-introduccion,
+    body.pagina-blog-detalle .articulo-blog p:not(.etiqueta):not(.articulo-introduccion) {
+        grid-column: 1;
+    }
+
+    body.pagina-blog-detalle .articulo-blog .imagen-articulo {
+        grid-row: 1;
+        height: 320px;
+        min-height: 0;
+    }
+
+    body.pagina-blog-detalle .articulo-blog .etiqueta {
+        grid-row: 2;
+        margin: 24px 26px 0;
+    }
+
+    body.pagina-blog-detalle .articulo-blog h2 {
+        grid-row: 3;
+        margin: 8px 26px 14px;
+    }
+
+    body.pagina-blog-detalle .articulo-blog .articulo-introduccion {
+        grid-row: 4;
+        margin: 0 26px 16px;
+    }
+
+    body.pagina-blog-detalle .articulo-blog p:not(.etiqueta):not(.articulo-introduccion) {
+        grid-row: auto;
+        margin: 0 26px 14px;
+    }
+}
+
+@media (max-width: 560px) {
+    body.pagina-blog-detalle .encabezado-pagina {
+        padding: 24px 0 20px !important;
+    }
+
+    body.pagina-blog-detalle .seccion {
+        padding-top: 22px;
+        padding-bottom: 30px;
+    }
+
+    body.pagina-blog-detalle .articulo-blog .imagen-articulo {
+        height: 230px;
+    }
+
+    body.pagina-blog-detalle .articulo-blog .etiqueta {
+        margin: 20px 20px 0;
+    }
+
+    body.pagina-blog-detalle .articulo-blog h2 {
+        margin-left: 20px;
+        margin-right: 20px;
+        font-size: 1.55rem;
+    }
+
+    body.pagina-blog-detalle .articulo-blog .articulo-introduccion,
+    body.pagina-blog-detalle .articulo-blog p:not(.etiqueta):not(.articulo-introduccion) {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+}
+
+
+/* ==========================================================
+   CONTACTO - VISTA COMPACTA
+   Solo afecta a contacto.html.
+   Objetivo: mostrar encabezado, formulario e informacion
+   principal en una sola vista en pantallas de escritorio.
+   ========================================================== */
+body.pagina-contacto .encabezado-pagina {
+    padding: 28px 0 24px !important;
+}
+
+body.pagina-contacto .encabezado-pagina .etiqueta {
+    margin-bottom: 6px;
+    font-size: .68rem;
+}
+
+body.pagina-contacto .encabezado-pagina h1 {
+    font-size: clamp(2rem, 3.4vw, 2.7rem);
+    line-height: 1.05;
+    letter-spacing: -1.4px;
+    margin-bottom: 6px;
+}
+
+body.pagina-contacto .encabezado-pagina > .contenedor > p:last-child {
+    font-size: .9rem;
+}
+
+body.pagina-contacto main > .seccion {
+    padding-top: 28px;
+    padding-bottom: 30px;
+}
+
+body.pagina-contacto .contacto-layout {
+    grid-template-columns: minmax(260px, .72fr) minmax(520px, 1.28fr);
+    gap: 28px;
+    align-items: stretch;
+}
+
+body.pagina-contacto .contacto-info {
+    padding: 8px 8px 8px 0;
+}
+
+body.pagina-contacto .contacto-info .etiqueta {
+    margin-bottom: 6px;
+    font-size: .68rem;
+}
+
+body.pagina-contacto .contacto-info h2 {
+    font-size: clamp(1.45rem, 2.4vw, 2rem);
+    line-height: 1.12;
+    margin-bottom: 10px;
+}
+
+body.pagina-contacto .contacto-info > p:not(.etiqueta) {
+    font-size: .84rem;
+    line-height: 1.45;
+    margin-bottom: 14px;
+    max-width: 420px;
+}
+
+body.pagina-contacto .contacto-regla {
+    padding: 13px 15px;
+    max-width: 430px;
+}
+
+body.pagina-contacto .contacto-regla strong {
+    font-size: .84rem;
+    margin-bottom: 3px;
+}
+
+body.pagina-contacto .contacto-regla p {
+    font-size: .74rem;
+    line-height: 1.4;
+}
+
+body.pagina-contacto #formulario-contacto {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+    align-content: start;
+}
+
+body.pagina-contacto #formulario-contacto .campo:nth-child(3),
+body.pagina-contacto #formulario-contacto > .boton,
+body.pagina-contacto #formulario-contacto > #mensaje-contacto {
+    grid-column: 1 / -1;
+}
+
+body.pagina-contacto #formulario-contacto .campo label {
+    font-size: .78rem;
+    margin-bottom: 4px;
+}
+
+body.pagina-contacto #formulario-contacto .campo input {
+    height: 40px;
+    min-height: 40px;
+    padding: 8px 10px;
+    font-size: .86rem;
+}
+
+body.pagina-contacto #formulario-contacto .campo textarea {
+    height: 92px;
+    min-height: 92px;
+    padding: 9px 10px;
+    font-size: .86rem;
+    resize: vertical;
+}
+
+body.pagina-contacto #formulario-contacto .error {
+    min-height: 12px;
+    margin-top: 2px;
+    font-size: .68rem;
+}
+
+body.pagina-contacto #formulario-contacto > .boton {
+    min-height: 40px;
+    height: 40px;
+    padding: 8px 16px;
+    margin-top: 0;
+    font-size: .86rem;
+}
+
+body.pagina-contacto #formulario-contacto > #mensaje-contacto {
+    margin-top: -3px;
+    font-size: .76rem;
+}
+
+@media (max-width: 850px) {
+    body.pagina-contacto .contacto-layout {
+        grid-template-columns: 1fr;
+    }
+
+    body.pagina-contacto .contacto-info {
+        padding-right: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    body.pagina-contacto .encabezado-pagina {
+        padding: 22px 0 18px !important;
+    }
+
+    body.pagina-contacto main > .seccion {
+        padding-top: 20px;
+        padding-bottom: 26px;
+    }
+
+    body.pagina-contacto #formulario-contacto {
+        grid-template-columns: 1fr;
+        padding: 17px;
+        gap: 11px;
+    }
+
+    body.pagina-contacto #formulario-contacto .campo:nth-child(3),
+    body.pagina-contacto #formulario-contacto > .boton,
+    body.pagina-contacto #formulario-contacto > #mensaje-contacto {
+        grid-column: auto;
+    }
+}
+
+/* ==========================================================
+   LOGIN — vista compacta y comercial
+   Solo afecta a login.html mediante body.pagina-login.
+   ========================================================== */
+body.pagina-login .login-encabezado {
+    padding: 22px 0 18px !important;
+}
+
+body.pagina-login .login-encabezado h1 {
+    font-size: clamp(2rem, 3.2vw, 2.7rem);
+    margin-bottom: 5px;
+}
+
+body.pagina-login .login-encabezado > .contenedor > p:not(.etiqueta) {
+    font-size: .92rem;
+}
+
+body.pagina-login .login-seccion {
+    padding: 30px 0 34px;
+}
+
+body.pagina-login .login-layout {
+    max-width: 980px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(390px, 500px) minmax(280px, 360px);
+    gap: 22px;
+    align-items: stretch;
+}
+
+body.pagina-login .login-card {
+    background: #fff;
+    border: 1px solid var(--nova-border, #e2e6ec);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .06);
+}
+
+body.pagina-login .login-card .formulario {
+    max-width: none;
+    padding: 24px 26px 22px;
+}
+
+body.pagina-login .login-card .marca-login {
+    padding-bottom: 13px;
+    margin-bottom: 15px;
+}
+
+body.pagina-login .login-card .logo-grande {
+    font-size: 1.25rem;
+}
+
+body.pagina-login .login-card .marca-login p {
+    font-size: .76rem;
+}
+
+body.pagina-login .login-card .campo {
+    margin-bottom: 13px;
+}
+
+body.pagina-login .login-card .campo label {
+    font-size: .8rem;
+    margin-bottom: 5px;
+}
+
+body.pagina-login .login-card .campo input {
+    min-height: 40px;
+    padding: 8px 10px;
+    font-size: .88rem;
+}
+
+body.pagina-login .login-card .boton-principal {
+    min-height: 42px;
+    margin-top: 2px;
+    font-size: .88rem;
+}
+
+body.pagina-login .login-card .registro-invitacion {
+    margin: 12px 0 8px;
+    font-size: .8rem;
+}
+
+body.pagina-login .login-card .texto-ayuda {
+    margin: 7px 0 0;
+    font-size: .68rem;
+    line-height: 1.4;
+}
+
+body.pagina-login .login-promocion {
+    background: #11151c;
+    color: #fff;
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100%;
+    overflow: hidden;
+}
+
+body.pagina-login .login-promocion-etiqueta {
+    display: inline-block;
+    width: fit-content;
+    padding: 5px 9px;
+    border: 1px solid rgba(255, 90, 45, .55);
+    border-radius: 999px;
+    color: #ff5a2d;
+    font-size: .62rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+body.pagina-login .login-promocion h2 {
+    margin: 12px 0 5px;
+    font-size: 1.55rem;
+    line-height: 1.08;
+}
+
+body.pagina-login .login-promocion > p {
+    margin: 0 0 12px;
+    color: #b9c0cb;
+    font-size: .78rem;
+    line-height: 1.45;
+}
+
+body.pagina-login .login-promocion-imagen {
+    display: block;
+    height: 150px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f4f5f7;
+}
+
+body.pagina-login .login-promocion-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+body.pagina-login .login-promocion-pie {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+    font-size: .8rem;
+}
+
+body.pagina-login .login-promocion-pie span {
+    color: #ff5a2d;
+    font-weight: 800;
+}
+
+body.pagina-login .login-promocion-link {
+    margin-top: 9px;
+    color: #fff;
+    font-size: .76rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+body.pagina-login .login-promocion-link:hover {
+    color: #ff5a2d;
+}
+
+@media (max-width: 800px) {
+    body.pagina-login .login-layout {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+    }
+
+    body.pagina-login .login-promocion {
+        min-height: 0;
+    }
+}
+
+@media (max-width: 520px) {
+    body.pagina-login .login-seccion {
+        padding: 18px 0 24px;
+    }
+
+    body.pagina-login .login-card .formulario,
+    body.pagina-login .login-promocion {
+        padding: 18px;
+    }
+
+    body.pagina-login .login-promocion-imagen {
+        height: 125px;
+    }
+}
+
+/* Buscador desplegable del encabezado: solo aplica a Inicio. */
+body.home-referencia .busqueda-header{position:relative;display:flex;align-items:center}
+body.home-referencia .icono-busqueda{border:0;background:transparent;cursor:pointer;padding:6px;color:#fff;font-size:1.35rem;line-height:1;display:flex;align-items:center;justify-content:center}
+body.home-referencia .icono-busqueda:focus-visible{outline:2px solid #ff4b1f;outline-offset:3px;border-radius:4px}
+body.home-referencia .panel-busqueda{position:absolute;top:calc(100% + 12px);right:-8px;width:310px;padding:10px;background:#fff;border:1px solid #e1e4e8;border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.16);z-index:1000}
+body.home-referencia .panel-busqueda[hidden]{display:none}
+body.home-referencia .form-busqueda-header{display:flex;gap:8px;align-items:center;margin:0}
+body.home-referencia .form-busqueda-header input{width:100%;height:42px;padding:0 12px;border:1px solid #d7dce2;border-radius:7px;font:inherit;color:#111827;outline:none}
+body.home-referencia .form-busqueda-header input:focus{border-color:#ff4b1f;box-shadow:0 0 0 2px rgba(255,75,31,.12)}
+body.home-referencia .form-busqueda-header button{height:42px;padding:0 15px;border:0;border-radius:7px;background:#ff4b1f;color:#fff;font-weight:700;cursor:pointer}
+body.home-referencia .form-busqueda-header button:hover{filter:brightness(.95)}
+@media (max-width:700px){
+    body.home-referencia .panel-busqueda{right:-70px;width:min(310px,calc(100vw - 32px))}
+}
+

@@ -1,0 +1,56 @@
+/* Interacciones por perfil: avisos, estados de pedido, tablas y formularios de administración.
+   Se carga al final: solo agrega clases nuevas y no altera las capas anteriores. */
+
+/* Aviso flotante (agregado al carrito, stock actualizado, etc.) */
+.aviso-flotante { position: fixed; right: 20px; bottom: 20px; z-index: 1200; max-width: min(380px, calc(100vw - 40px)); padding: 14px 18px; border-radius: var(--radio-m, 12px); background: #111; color: #fff; font-weight: 600; font-size: .92rem; box-shadow: var(--sombra-l); animation: aviso-entrada .25s ease; }
+.aviso-flotante.aviso-error { background: #b42318; }
+.aviso-flotante.aviso-info { background: #1769e8; }
+@keyframes aviso-entrada { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .aviso-flotante { animation: none; } }
+
+/* Encabezado según perfil */
+.boton-salir-header { padding: 6px 12px; border: 1px solid var(--borde, #ddd); border-radius: 6px; background: transparent; color: inherit; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; }
+.boton-salir-header:hover { background: var(--gris-claro, #eeeeeb); color: var(--texto, #171717); }
+body.home-comercial .boton-salir-header { color: #fff; border-color: rgba(255, 255, 255, .4); }
+body.home-comercial .boton-salir-header:hover { background: rgba(255, 255, 255, .15); color: #fff; }
+
+/* Estados de pedido */
+.estado-pedido { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700; background: var(--gris-claro, #eeeeeb); color: var(--texto, #171717); white-space: nowrap; }
+.estado-pendiente { background: #fff4d6; color: #8a5a00; }
+.estado-enviado { background: #dcebff; color: #0b4fb3; }
+.estado-entregado { background: #dcf5e4; color: #14663a; }
+.estado-cancelado { background: #fde4e1; color: #a32117; }
+.estado-con-accion { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* Controles compactos de tablas */
+.boton-mini { padding: 5px 11px; border: 1px solid var(--borde, #ddd); border-radius: 6px; background: var(--blanco, #fff); color: var(--texto, #171717); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
+.boton-mini:hover:not(:disabled) { background: var(--gris-claro, #eeeeeb); }
+.boton-mini:disabled { opacity: .45; cursor: not-allowed; }
+.boton-peligro { color: #a32117; border-color: #f0b8b3; }
+.boton-peligro:hover:not(:disabled) { background: #fde4e1; }
+.acciones-fila { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.selector-estado, .filtro-estado select { padding: 5px 8px; border: 1px solid var(--borde, #ddd); border-radius: 6px; font: inherit; font-size: .85rem; background: var(--blanco, #fff); }
+.entrada-stock { width: 84px; padding: 5px 8px; border: 1px solid var(--borde, #ddd); border-radius: 6px; font: inherit; }
+.tabla-admin th { white-space: nowrap; font-size: .85rem; }
+.tabla-admin td { font-size: .9rem; }
+.tabla-scroll { max-height: 520px; overflow: auto; }
+.barra-admin { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.barra-admin h2 { margin: 0; }
+.barra-admin .cuenta-buscador { max-width: 280px; }
+.cuenta-tarjeta .botones-fila + .botones-fila { margin-top: 10px; }
+
+/* Formularios de administración */
+.formulario-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; }
+.formulario-grid > * { min-width: 0; }
+.campo-formulario { display: grid; gap: .3rem; align-content: start; }
+.campo-formulario label { font-weight: 600; }
+.campo-formulario input, .campo-formulario select, .campo-formulario textarea { padding: .65rem; border: 1px solid #ccc; border-radius: 8px; font: inherit; width: 100%; background: #fff; }
+.campo-formulario [aria-invalid="true"] { border-color: #b42318; }
+.formulario-admin textarea { resize: vertical; }
+.nav-admin-activo { background: var(--principal, #111) !important; color: #fff !important; border-color: var(--principal, #111) !important; }
+
+/* Compra y confirmación */
+.resumen-pedido { margin: 10px 0 14px; padding: 4px 14px; border: 1px solid var(--borde, #ddd); border-radius: var(--radio-m, 12px); background: var(--fondo, #f7f7f5); }
+.resumen-pedido .resumen-total { font-size: 1.05rem; }
+.confirmacion-compra .botones-fila { margin-top: 14px; }
+.formulario-acceso .confirmacion-compra .boton, .confirmacion-compra .botones-fila .boton { width: auto; }

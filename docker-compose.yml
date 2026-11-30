@@ -1,0 +1,58 @@
+# Nova Sneakers: 3 contenedores (base de datos, backend y frontend).
+# Uso, desde CMD y en esta carpeta:   docker compose up --build
+
+services:
+
+  # 1) Base de datos MySQL
+  db:
+    image: mysql:8.0
+    container_name: nova-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: nova_backend_db
+      TZ: America/Santiago
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3307:3306"        # 3307 en tu PC para no chocar con el MySQL de XAMPP (3306)
+    volumes:
+      - nova_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  # 2) Backend Spring Boot (espera a que MySQL esté listo)
+  backend:
+    build: "./PROYECTO-NOVA SNEACKER-BACKEND"
+    container_name: nova-backend
+    restart: on-failure
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: "jdbc:mysql://db:3306/nova_backend_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Santiago"
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      DATOS_DEMO: "true"
+    ports:
+      - "8080:8080"
+
+  # 3) Frontend React servido con Nginx (puerto 5173, el mismo que permite el CORS del backend)
+    # 3) Frontend React servido con Nginx
+  frontend:
+    build:
+      context: "./PROYECTO-NOVA SNEAKERS-REACT"
+      args:
+        VITE_API_URL: "http://localhost:8080/api"
+    container_name: nova-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  nova_db_data:
